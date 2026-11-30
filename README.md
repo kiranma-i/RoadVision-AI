@@ -1,252 +1,320 @@
+
 # 🛣️ RoadVision AI – Intelligent Road Damage Detection System
 
-RoadVision AI is an AI-powered road damage detection system developed using Deep Learning and Computer Vision. The project aims to identify road surface defects from images and videos using custom CNN architectures, transfer learning and YOLO-based object detection models.
+An AI-powered road damage detection system developed using Deep Learning and Computer Vision to identify potholes and different types of road cracks in images, videos and webcam feeds.
 
-The project explores how Artificial Intelligence can support road infrastructure monitoring, maintenance planning and transportation safety.
+## 📌 Project Overview
+
+RoadVision AI aims to explore how Artificial Intelligence can contribute to road infrastructure monitoring, road maintenance and transportation safety.
+
+The project compares three deep learning approaches:
+
+- Custom CNN-based Object Detection from Scratch
+- Transfer Learning using MobileNetV2
+- Fine-tuning Pretrained YOLO11 Models
+
+An interactive Streamlit application provides an interface for road damage detection and model performance analysis.
 
 ## 🎯 Project Objectives
 
-- Automatically detect and classify road surface damage.
-- Develop a custom CNN-based object detection model from scratch.
+- Automatically detect different types of road damage.
+- Develop a custom CNN-based object detection model.
 - Implement transfer learning using MobileNetV2.
-- Fine-tune pretrained YOLO11n and YOLO11s models.
-- Compare different deep learning approaches using object detection metrics.
-- Perform road damage detection on images and videos.
-- Develop an interactive Streamlit application.
+- Fine-tune pretrained YOLO11 models.
+- Evaluate and compare model performance.
+- Develop an interactive road damage detection application.
 
-## 🔍 Damage Categories
+## 🔍 Road Damage Categories
 
-| Class ID | Damage Type | Description |
-|---|---|---|
-| 0 | Longitudinal Crack | Cracks parallel to the road direction |
-| 1 | Transverse Crack | Cracks across the road direction |
-| 2 | Alligator Crack | Interconnected cracks resembling alligator skin |
-| 3 | Pothole | Depressions or holes in the road surface |
+| Class ID | Damage Type |
+|----------|-------------|
+| 0 | Longitudinal Crack |
+| 1 | Transverse Crack |
+| 2 | Alligator Crack |
+| 3 | Pothole |
 
-## 📊 Dataset
+## ✨ Application Features
 
-The project uses the Indian subset of the Road Damage Dataset 2022 (RDD2022).
+- Image-based road damage detection
+- Video-based road damage detection
+- Local webcam-based detection
+- Bounding boxes and confidence scores
+- Automatic object counting
+- Adjustable confidence threshold
+- YOLO11n and YOLO11s model selection
+- Damage distribution visualization
+- Processing time and FPS monitoring
+- Downloadable detected images and videos
+- Interactive model performance dashboard
+- Downloadable model comparison report
 
-**Dataset Source:** [RDD2022 India – Kaggle](https://www.kaggle.com/datasets/musfequa/india-road-damage)
+## 🛠️ Technologies Used
 
-### Dataset Distribution
+| Category | Technologies |
+|----------|-------------|
+| Programming Language | Python |
+| Deep Learning | TensorFlow, Keras, PyTorch |
+| Object Detection | Custom CNN, MobileNetV2, YOLO11 |
+| Computer Vision | OpenCV, Pillow |
+| Data Analysis | NumPy, Pandas |
+| Visualization | Matplotlib |
+| Web Application | Streamlit |
+| Training Environment | Google Colab |
+| Development Environment | VS Code, Jupyter Notebook |
+| Version Control | Git, GitHub |
 
-| Dataset Split | Images | Object Annotations |
-|---|---:|---:|
+## 📂 Dataset
+
+The project uses the Indian road damage dataset from RDD2022.
+
+Dataset:
+[India Road Damage Dataset](https://www.kaggle.com/datasets/musfequa/india-road-damage)
+
+### Dataset Preparation
+
+- Dataset exploration and analysis
+- Image and annotation validation
+- Duplicate and near-duplicate analysis
+- XML to YOLO annotation conversion
+- Bounding box preprocessing
+- Class distribution analysis
+- Group-aware dataset splitting
+- Image resizing and normalization
+- Data augmentation
+
+### Final Dataset Distribution
+
+| Dataset Split | Images | Annotations |
+|---------------|-------:|------------:|
 | Training | 4,989 | 4,722 |
 | Validation | 1,080 | 1,019 |
 | Testing | 1,075 | 1,090 |
-| **Total** | **7,144** | **6,831** |
+| Total | 7,144 | 6,831 |
 
-### Data Preprocessing
+Background images without target damage annotations were also retained.
 
-- Image and annotation integrity verification
-- Corrupted image detection
-- Duplicate and near-duplicate analysis
-- Cross-split data leakage prevention
-- Class distribution analysis
-- Bounding box validation
-- Pascal VOC XML to YOLO annotation conversion
-- Bounding box normalization
-- Image resizing and normalization
-- Data augmentation
-- Group-aware dataset splitting
+## ⚙️ Project Workflow
 
-## 🧠 Model Architectures
+```mermaid
+flowchart TD
+    A[Dataset Collection] --> B[Exploratory Data Analysis]
+    B --> C[Data Cleaning and Validation]
+    C --> D[Data Preprocessing]
+    D --> E[Dataset Splitting]
+    E --> F[Custom CNN]
+    E --> G[MobileNetV2]
+    E --> H[YOLO11]
+    F --> I[Model Evaluation]
+    G --> I
+    H --> I
+    I --> J[Model Comparison]
+    J --> K[Model Selection]
+    K --> L[Streamlit Application]
+    L --> M[Image Detection]
+    L --> N[Video Detection]
+    L --> O[Webcam Detection]
+    L --> P[Performance Dashboard]
+```
 
-### 1. Custom CNN – Version 1
+## 🧠 Model Development
 
-A custom object detection architecture developed from scratch using TensorFlow and Keras.
+### 1. Custom CNN from Scratch
+
+Developed a custom convolutional neural network for object detection.
 
 - Convolutional layers
 - Batch normalization
 - Leaky ReLU activation
 - Anchor-based bounding box prediction
-- Complete IoU loss
-- Focal loss
-- Non-Maximum Suppression
+- Objectness prediction
+- Multi-class classification
+- Loss function optimization
 
-### 2. Custom CNN – Version 2
+### 2. MobileNetV2 Transfer Learning
 
-An experimental improvement of the original CNN model.
+Implemented transfer learning using a pretrained MobileNetV2 backbone and a custom object detection head.
 
-- Modified objectness loss weighting
-- Learning rate adjustment
-- Additional fine-tuning
-- Confidence threshold analysis
-
-### 3. MobileNetV2 – Transfer Learning
-
-A pretrained MobileNetV2 backbone combined with a custom object detection head.
-
-- ImageNet pretrained weights
-- Frozen feature extraction backbone
-- Custom bounding box regression
-- Object classification
+- Pretrained ImageNet weights
+- Feature extraction
 - Lightweight architecture
+- Custom detection head
 
-### 4. YOLO11n
+### 3. YOLO11 Object Detection
 
-A lightweight pretrained object detection model fine-tuned on the road damage dataset.
+Fine-tuned pretrained YOLO11 models on the road damage dataset.
 
-- Transfer learning
-- Low model size
-- Faster inference
-- Suitable for resource-constrained environments
+Models used:
 
-### 5. YOLO11s
+- YOLO11n
+- YOLO11s
 
-The primary object detection model selected for the application based on its observed validation performance.
+YOLO11s achieved the highest observed validation mAP among the evaluated models.
 
-- Pretrained weights
-- 640 × 640 input resolution
-- AdamW optimizer
-- Cosine learning rate scheduling
-- Automatic mixed precision training
-- Confidence threshold optimization
+## 📊 Model Performance Comparison
 
-## 📈 Model Performance Comparison
+### Validation Results
 
-| Model | Training Epochs | mAP@50 | mAP@50–95 | Model Size |
-|---|---:|---:|---:|---:|
-| Custom CNN V1 | 30 | N/A | N/A | 67.55 MB |
-| Custom CNN V2 | 35 | 1.03% | 0.28% | 67.55 MB |
+| Model | Epochs | mAP50 | mAP50-95 | Model Size |
+|-------|-------:|------:|---------:|-----------:|
+| Scratch CNN V1 | 30 | N/A | N/A | 67.55 MB |
+| Scratch CNN V2 | 35 | 1.03% | 0.28% | 67.55 MB |
 | MobileNetV2 | 5 | 5.48% | 1.45% | 18.39 MB |
 | YOLO11n | 5 | 18.60% | 7.74% | 5.22 MB |
-| **YOLO11s** | **30** | **30.97%** | **13.24%** | **18.29 MB** |
+| YOLO11s | 30 | 30.97% | 13.24% | 18.29 MB |
 
-### Performance Visualization
+Scratch CNN V1 mAP values are unavailable.
 
-![Model Performance Comparison](evaluation/model_comparison.png)
+Models were trained using different configurations and training budgets. Therefore, this comparison is not a controlled architecture benchmark.
 
-YOLO11s achieved the highest observed validation mAP, while YOLO11n provided the smallest checkpoint size.
+### Model Comparison Visualization
 
-The models were trained using different configurations, training durations and evaluation implementations. Therefore, these results represent an experimental comparison rather than a controlled architectural benchmark.
+![Model Comparison](evaluation/model_comparison.png)
 
-## 🏆 YOLO11s Final Evaluation
+## 🏆 Best Performing Model – YOLO11s
 
-| Evaluation Metric | Validation | Test |
-|---|---:|---:|
-| Precision | 64.00% | 60.60% |
-| Recall | 29.50% | 30.66% |
-| mAP@50 | 30.97% | 33.74% |
-| mAP@50–95 | 13.24% | 14.89% |
-| CPU Inference Time | 629.7 ms | 588.3 ms |
+### Validation Performance
+
+| Metric | Score |
+|--------|------:|
+| Precision | 64.00% |
+| Recall | 29.50% |
+| mAP50 | 30.97% |
+| mAP50-95 | 13.24% |
+
+### Test Performance
+
+| Metric | Score |
+|--------|------:|
+| Precision | 60.60% |
+| Recall | 30.66% |
+| mAP50 | 33.74% |
+| mAP50-95 | 14.89% |
 
 ### Class-wise Test Performance
 
-| Damage Category | AP@50 | AP@50–95 |
-|---|---:|---:|
+| Damage Type | AP50 | AP50-95 |
+|-------------|-----:|--------:|
 | Longitudinal Crack | 26.40% | 11.70% |
 | Transverse Crack | 14.80% | 6.15% |
 | Alligator Crack | 58.20% | 27.40% |
 | Pothole | 35.60% | 14.30% |
 
-### Confidence Threshold Optimization
-
-- Optimal validation confidence threshold: 0.1962
-- Best mean validation F1-score: 0.328
-- Default application confidence threshold: 0.20
-
 ## 💻 Streamlit Application
 
-The Streamlit application is being developed to provide an interactive interface for road damage detection.
+The application provides five navigation sections.
 
-### Implemented Model Capabilities
+### 🏠 Home
 
-- Image-based road damage detection
-- Video-based road damage detection
-- Bounding box visualization
-- Class labels and confidence scores
-- Automatic object counting in images
-- CPU-based inference
-- Configurable confidence threshold
+- Project overview
+- Road damage categories
+- Available models
+- Application features
 
-### Application Features Under Development
+### 📷 Image Detection
 
-- Interactive image and video uploads
-- YOLO11n and YOLO11s model selection
-- Webcam-based detection
-- Processing time and FPS monitoring
-- Downloadable detection results
-- Model performance dashboard
+- Upload road images
+- Detect road damage
+- Display original and annotated images
+- Bounding boxes and confidence scores
+- Damage distribution charts
+- Detection statistics
+- Download annotated images
 
-## 🛠️ Technologies Used
+### 🎥 Video Detection
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | TensorFlow, Keras, PyTorch |
-| Object Detection | Ultralytics YOLO11 |
-| Transfer Learning | MobileNetV2 |
-| Computer Vision | OpenCV, Pillow |
-| Data Analysis | NumPy, Pandas |
-| Data Visualization | Matplotlib |
-| Machine Learning | Scikit-learn |
-| Web Application | Streamlit |
-| Development Environment | VS Code, Google Colab, Jupyter Notebook |
-| Version Control | Git, GitHub |
+- Upload road videos
+- Frame-by-frame object detection
+- Adjustable frame skipping
+- Processing progress
+- FPS monitoring
+- Frame-level damage statistics
+- Download processed videos
 
-## 📂 Project Structure
+### 📹 Webcam Detection
+
+- Local webcam access
+- Near-real-time object detection
+- Bounding boxes and confidence scores
+- FPS monitoring
+
+Webcam performance depends on available hardware.
+The current implementation is intended for local execution.
+
+### 📊 Model Performance Dashboard
+
+- Model performance comparison
+- mAP50 and mAP50-95 visualization
+- Model size comparison
+- Class-wise performance analysis
+- Validation and test results
+- Downloadable comparison report
+
+## 📁 Project Structure
 
 ```text
 RoadVision-AI/
 │
-├── app.py
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── RoadVision_AI_RDD2022.ipynb
-│
 ├── config/
-├── models/
-├── utils/
+│   ├── mobilenet_v2.json
+│   ├── scratch_cnn_v2.json
+│   └── yolo11n.json
+│
+├── evaluation/
+│   ├── model_comparison.csv
+│   ├── model_comparison.png
+│   ├── yolo11s_test.json
+│   └── yolo11s_validation.json
 │
 ├── saved_models/
 │   ├── yolo11n.pt
 │   └── yolo11s.pt
 │
-└── evaluation/
-    ├── model_comparison.csv
-    ├── model_comparison.png
-    ├── yolo11s_validation.json
-    └── yolo11s_test.json
+├── utils/
+│   └── roadvision_utils.py
+│
+├── RoadVision_AI_RDD2022.ipynb
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
-## 🚀 Installation and Usage
+## 🚀 Installation and Setup
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/RoadVision-AI.git
+git clone https://github.com/kiranma-i/RoadVision-AI.git
 cd RoadVision-AI
 ```
 
-### Step 2: Create a Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+### 3. Activate the Virtual Environment
+
+Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-Activate the environment on macOS or Linux:
+macOS/Linux:
 
 ```bash
 source venv/bin/activate
 ```
 
-### Step 3: Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Run the Streamlit Application
+### 5. Run the Application
 
 ```bash
 streamlit run app.py
@@ -258,62 +326,81 @@ Open the application in your browser:
 http://localhost:8501
 ```
 
-## 🌍 Potential Real-World Applications
+The requirements file contains application dependencies.
+Additional dependencies and dataset setup are required
+to reproduce the training notebook.
 
-- Road infrastructure monitoring
-- Smart city development
-- Road maintenance planning
-- Automated road condition assessment
-- Municipal infrastructure management
-- Transportation research
-- Road damage inspection systems
+## 📖 Key Learnings
 
-## ⚠️ Project Limitations
+Through this project, I gained practical experience in:
 
-- Limited training samples for transverse cracks.
-- Class imbalance across damage categories.
-- Low recall may result in missed road defects.
-- Detection performance may vary with lighting, weather and camera angles.
-- CPU-based video inference may not achieve real-time processing speeds.
-- Additional training and validation are required before real-world deployment.
+- Object detection fundamentals
+- Custom CNN architecture development
+- Transfer learning and fine-tuning
+- YOLO-based object detection
+- Dataset cleaning and annotation preprocessing
+- Bounding box prediction
+- Hyperparameter tuning
+- Model evaluation and comparison
+- Image and video processing
+- Streamlit application development
+- Git and GitHub version control
 
-This project is an educational and experimental prototype and should not be used as a standalone safety-critical road monitoring system.
+## ⚠️ Current Limitations
+
+- Limited detection recall.
+- Imbalanced road damage categories.
+- Limited transverse crack training samples.
+- Performance depends on lighting and image quality.
+- CPU-based video processing may be slow.
+- Video detection counts are frame-level counts,
+  not unique road damage locations.
+- Webcam access is currently designed for local execution.
+- The system is a learning prototype and is not suitable
+  for safety-critical road inspections.
 
 ## 🔮 Future Enhancements
 
-- Improve detection performance using larger and more balanced datasets.
-- Implement advanced data augmentation techniques.
-- Introduce road damage severity estimation.
-- Integrate GPS-based damage location mapping.
-- Implement object tracking across video frames.
-- Optimize models using ONNX or TensorRT.
-- Deploy the application on cloud platforms.
-- Develop a mobile-based road inspection application.
+- Improve detection accuracy using larger datasets.
+- Address class imbalance through targeted augmentation.
+- Experiment with additional object detection architectures.
+- Road damage severity estimation.
+- Object tracking and unique damage counting.
+- GPS-based road damage mapping.
+- Automated road inspection reports.
+- Browser-based real-time webcam detection.
+- Cloud deployment.
+- Mobile application integration.
 
-## 📚 Key Learnings
+## 🌍 Potential Applications
 
-- End-to-end computer vision project development
-- Object detection dataset preparation
-- Custom CNN architecture design
-- Transfer learning and model fine-tuning
-- Bounding box regression and classification
-- Model optimization and evaluation
-- Precision, recall, IoU and mAP
-- Image and video inference
-- Model checkpoint management
-- Streamlit application development
+- Road infrastructure monitoring
+- Municipal road maintenance
+- Smart city applications
+- Highway inspection assistance
+- Transportation infrastructure research
 
 ## 🙏 Acknowledgements
 
-- Road Damage Dataset 2022 (RDD2022)
-- Ultralytics YOLO
+- RDD2022 Dataset Contributors
+- Ultralytics
 - TensorFlow and Keras
 - PyTorch
 - OpenCV
 - Streamlit
-- Kaggle
 - Google Colab
+
+## 📜 Licensing
+
+Third-party datasets, libraries and pretrained models
+are subject to their respective licenses.
+
+Review the applicable dataset and Ultralytics licensing
+requirements before redistribution or commercial use.
 
 ---
 
-⭐ If you find this project interesting, consider starring the repository!
+⭐ If you find this project useful, consider giving
+the repository a star!
+
+**RoadVision AI – Exploring AI for Better Road Infrastructure**
