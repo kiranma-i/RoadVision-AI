@@ -1,0 +1,13 @@
+{
+    "model_name": "YOLO11n",
+    "pretrained_model": "yolo11n.pt",
+    "imgsz": 416,
+    "batch": 16,
+    "epochs": 5,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "seed": 42,
+    "patience": 10,
+    "workers": 2,
+    "amp": true
+}

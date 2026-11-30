@@ -1,0 +1,38 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datasets
+yolo_dataset/
+RoadVision_AI_Dataset/
+processed_data/
+
+# Training files
+RoadVision_AI_Training/
+checkpoints/
+road_outputs/
+runs/
+
+# Archives
+*.zip
+
+# Large model weights
+*.h5
+*.pth
+*.keras
+*.pt
+!saved_models/yolo11n.pt
+!saved_models/yolo11s.pt
+
+# Generated videos
+video_results/
+
+# Secrets and settings
+.env
+.streamlit/secrets.toml
+.vscode/

@@ -1,0 +1,16 @@
+{
+    "model_name": "MobileNetV2_Detector",
+    "image_size": 416,
+    "batch_size": 16,
+    "epochs": 5,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "gradient_clipnorm": 5.0,
+    "pretrained_weights": "imagenet",
+    "backbone_trainable": false,
+    "feature_layer": "block_13_expand_relu",
+    "box_loss_weight": 5.0,
+    "positive_obj_weight": 1.0,
+    "negative_obj_weight": 5.0,
+    "class_loss_weight": 1.0
+}

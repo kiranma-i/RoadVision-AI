@@ -1,0 +1,17 @@
+{
+    "model": "YOLO11s",
+    "test_images": 1075,
+    "ground_truth_objects": 1090,
+    "precision": 0.6060259266139965,
+    "recall": 0.30659865622514065,
+    "mAP50": 0.3373601675921327,
+    "mAP50_95": 0.14894058743443278,
+    "inference_time_ms": 588.2636084241896,
+    "application_confidence_threshold": 0.2,
+    "class_wise_AP50": {
+        "Longitudinal Crack": 0.2640425692010801,
+        "Transverse Crack": 0.1475968030293772,
+        "Alligator Crack": 0.5816843839468985,
+        "Pothole": 0.3561169141911752
+    }
+}
